@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Pihuuu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: linear-gradient(135deg, #170b25, #421b40, #a33d68);
+    font-family: Georgia, serif;
+    color: white;
+    height: 100vh;
+}
+
+.scene {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 75px);
+    color: #ffd9a6;
+    text-shadow: 0 0 20px #ff8cba;
+    animation: appear 2s ease forwards;
+}
+
+.subtitle {
+    font-size: 22px;
+    margin-top: 20px;
+    color: #ffe9ed;
+    animation: appear 3s ease forwards;
+}
+
+button {
+    margin-top: 35px;
+    border: none;
+    background: #ff83aa;
+    padding: 15px 35px;
+    border-radius: 40px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff83aa;
+    z-index: 5;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#birthday {
+    display: none;
+}
+
+.name {
+    font-size: clamp(40px, 10vw, 85px);
+    color: #ffcee0;
+    margin-bottom: 15px;
+    animation: glow 2s infinite alternate;
+}
+
+.message {
+    font-size: 21px;
+    max-width: 600px;
+    padding: 15px;
+    line-height: 1.7;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(35px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes glow {
+    from {text-shadow: 0 0 10px #ff8ab8;}
+    to {text-shadow: 0 0 35px #ffb4d2, 0 0 60px pink;}
+}
+
+/* Falling petals */
+
+.petal {
+    position: absolute;
+    top: -30px;
+    color: #ffc2dc;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+/* Decorative branches */
+
+.branch {
+    position: absolute;
+    width: 180px;
+    height: 5px;
+    background: #88604d;
+    border-radius: 50%;
+    top: 12%;
+}
+
+.left {
+    left: -30px;
+    transform: rotate(35deg);
+}
+
+.right {
+    right: -30px;
+    transform: rotate(145deg);
+}
+
+.leaf {
+    position: absolute;
+    width: 24px;
+    height: 12px;
+    background: #77b879;
+    border-radius: 100% 0 100% 0;
+    box-shadow: 0 0 10px #8be69b;
+    animation: sway 3s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+    from {transform: rotate(-15deg);}
+    to {transform: rotate(25deg);}
+}
+
+/* Cake */
+
+.cake {
+    position: relative;
+    margin: 55px auto 35px;
+    width: 150px;
+    height: 95px;
+    background: #ff9eb9;
+    border-radius: 12px 12px 8px 8px;
+    box-shadow: 0 8px 0 #d65c83;
+}
+
+.cake::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 25px;
+    background: #fff0dc;
+    border-radius: 50%;
+}
+
+.candle {
+    position: absolute;
+    width: 9px;
+    height: 38px;
+    background: repeating-linear-gradient(
+        45deg, white, white 5px, #ff6c9b 5px, #ff6c9b 10px
+    );
+    top: -38px;
+    left: 70px;
+}
+
+.flame {
+    position: absolute;
+    top: -17px;
+    left: 1px;
+    width: 8px;
+    height: 15px;
+    background: #ffcf59;
+    border-radius: 50%;
+    box-shadow: 0 0 20px orange;
+    animation: flicker .4s infinite alternate;
+}
+
+@keyframes flicker {
+    from {transform: scale(1);}
+    to {transform: scale(.75) rotate(8deg);}
+}
+
+/* Photo */
+
+.photo {
+    width: 190px;
+    height: 190px;
+    border: 5px solid #ffd5e5;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 15px;
+    box-shadow: 0 0 30px pink;
+}
+
+/* Fairy lights */
+
+.light {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffe9a3;
+    box-shadow: 0 0 15px #fff3ae;
+    animation: twinkle 1s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity: .3;}
+    to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Opening screen -->
+
+<div class="scene" id="opening">
+
+    <h1>A Special Day ✨</h1>
+
+    <p class="subtitle">
+        Someone wonderful was born today...
+    </p>
+
+    <button onclick="startBirthday()">
+        Open Your Surprise 🎁
+    </button>
+
+</div>
+
+<!-- Birthday screen -->
+
+<div class="scene" id="birthday">
+
+    <h1>Happy Birthday</h1>
+
+    <div class="name">Pihuuu 💗</div>
+
+    <div class="cake">
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+    </div>
+
+    <p class="message">
+        May your life always be filled with happiness,
+        beautiful memories, endless smiles and magical moments.
+
+        <br><br>
+        You deserve all the happiness in the world! 🌸
+    </p>
+
+    <!-- Replace photo.jpg with your picture -->
+
+    <img src="photo.jpg" class="photo"
+         alt="Birthday photo">
+
+    <h2>Stay Beautiful Always ✨</h2>
+
+</div>
+
+<script>
+
+// Change the birthday name in the HTML above.
+
+function startBirthday() {
+
+    document.getElementById("opening").style.display = "none";
+
+    document.getElementById("birthday").style.display = "flex";
+
+    document.getElementById("birthday").style.animation =
+        "appear 2s ease";
+
+}
+
+// Falling petals
+
+function createPetal() {
+
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+
+    petal.innerHTML = ["🌸", "🌷", "💗", "✨"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    petal.style.left = Math.random() * 100 + "vw";
+
+    petal.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    petal.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 9000);
+}
+
+setInterval(createPetal, 350);
+
+// Leaves on decorative branches
+
+function createLeaves() {
+
+    document.querySelectorAll(".branch").forEach(branch => {
+
+        for (let i = 0; i < 9; i++) {
+
+            const leaf = document.createElement("div");
+
+            leaf.className = "leaf";
+
+            leaf.style.left = (i * 18) + "px";
+            leaf.style.top = (i % 2 ? -12 : 5) + "px";
+
+            branch.appendChild(leaf);
+        }
+
+    });
+}
+
+// Branches
+
+const leftBranch = document.createElement("div");
+leftBranch.className = "branch left";
+
+const rightBranch = document.createElement("div");
+rightBranch.className = "branch right";
+
+document.body.appendChild(leftBranch);
+document.body.appendChild(rightBranch);
+
+createLeaves();
+
+// Twinkling lights
+
+for (let i = 0; i < 35; i++) {
+
+    const light = document.createElement("div");
+
+    light.className = "light";
+
+    light.style.left = Math.random() * 100 + "vw";
+    light.style.top = Math.random() * 100 + "vh";
+
+    light.style.animationDelay =
+        Math.random() * 2 + "s";
+
+    document.body.appendChild(light);
+}
+
+</script>
+
+</body>
+</html>
